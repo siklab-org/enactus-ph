@@ -88,12 +88,6 @@ const posts: NewsPost[] = [
           "The 2026 National Competition recognized outstanding student-led projects.",
       },
       {
-        url: "/national-2026-hero.png",
-        alt: "Enactus Philippines 2026 event hero artwork",
-        caption:
-          "A collaborative platform designed to strengthen student entrepreneurship and leadership.",
-      },
-      {
         url: "/summit-photos/1.jpg",
         alt:
           "Delegates gathered in the auditorium at the Enactus Philippines National Competition and Innovation Summit 2026",
@@ -135,11 +129,6 @@ const posts: NewsPost[] = [
         caption:
           "Early-stage teams advanced through the competition with community-focused project ideas.",
       },
-      {
-        url: "/national-2026-hero.png",
-        alt: "Enactus 2026 campaign artwork",
-        caption: "The 2026 competition brought together teams across Luzon, Visayas, and Mindanao.",
-      },
     ],
     publishedAt: "2026-10-13T08:00:00Z",
   },
@@ -152,8 +141,8 @@ const posts: NewsPost[] = [
     excerpt:
       "Enactus Philippines recognized 30 early-stage teams across the country, showing the diversity and promise of student entrepreneurship in solving urgent community challenges.",
     category: "announcements",
-    imageUrl: "/national-2026-hero.png",
-    imageAlt: "Enactus Philippines national innovation summit artwork",
+    imageUrl: undefined,
+    imageAlt: undefined,
     publishedAt: "2026-10-11T08:00:00Z",
   },
   {
@@ -165,8 +154,8 @@ const posts: NewsPost[] = [
     excerpt:
       "Enactus Philippines launched a nationwide capacity-building program with Khan Academy Philippines to prepare student teams for the 2026 National Competition and Innovation Summit.",
     category: "announcements",
-    imageUrl: "/national-2026-hero.png",
-    imageAlt: "Enactus Philippines capacity-building kickoff with Khan Academy",
+    imageUrl: undefined,
+    imageAlt: undefined,
     publishedAt: "2026-09-25T17:00:00Z",
   },
   {

@@ -239,6 +239,15 @@ export default function Home() {
               rel="noreferrer"
               style={{ borderTopColor: goal.color }}
             >
+              {"logo" in goal ? (
+                <Image
+                  className="home-sdg-logo"
+                  src={goal.logo}
+                  alt={`UN Sustainable Development Goal ${goal.id}: ${goal.name}`}
+                  width={112}
+                  height={112}
+                />
+              ) : null}
               <span className="home-sdg-number" style={{ color: goal.color }}>
                 Goal {goal.id}
               </span>
