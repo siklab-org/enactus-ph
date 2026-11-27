@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { ArrowLeft, ImageIcon } from "lucide-react";
-import { AUTHOR, PLACEHOLDER, type NewsPost } from "@/lib/news-data";
+import {
+  AUTHOR,
+  getNewsPosts,
+  PLACEHOLDER,
+  type NewsPost,
+} from "@/lib/news-data";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", {
@@ -63,7 +68,7 @@ function renderBody(body: string): string {
         inList = true;
       }
       html.push(
-        `<li class="text-muted-foreground">${renderInline(line.slice(2))}</li>`,
+        `<li class="text-foreground">${renderInline(line.slice(2))}</li>`,
       );
       continue;
     }
@@ -72,13 +77,13 @@ function renderBody(body: string): string {
 
     if (line.startsWith("## ")) {
       html.push(
-        `<h2 class="mt-6 font-display text-xl font-semibold tracking-tight text-foreground">${renderInline(line.slice(3))}</h2>`,
+        `<h2 class="mt-10 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">${renderInline(line.slice(3))}</h2>`,
       );
       continue;
     }
 
     html.push(
-      `<p class="text-muted-foreground leading-relaxed">${renderInline(line)}</p>`,
+      `<p class="text-foreground leading-7 sm:leading-8">${renderInline(line)}</p>`,
     );
   }
 
@@ -92,6 +97,9 @@ export function NewsPostDetail({ post }: { post: NewsPost }) {
     : post.imageUrl
       ? [{ url: post.imageUrl, alt: post.imageAlt ?? "" }]
       : [];
+  const moreNews = getNewsPosts()
+    .filter((item) => item.slug !== post.slug)
+    .slice(0, 3);
 
   return (
     <div className="min-h-screen bg-background">
@@ -107,61 +115,96 @@ export function NewsPostDetail({ post }: { post: NewsPost }) {
       </div>
 
       {/* Post content */}
-      <article className="mx-auto max-w-2xl px-6 py-12">
-        {/* Author row */}
-        <div className="flex items-center gap-3">
-          <div className="h-12 w-12 overflow-hidden rounded-full bg-muted">
-            <img
-              src={AUTHOR.avatar}
-              alt={AUTHOR.name}
-              className="h-full w-full object-cover"
-            />
-          </div>
+      <article className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-12">
+        <header
+          className={`grid grid-cols-1 items-center gap-7 sm:gap-10 ${
+            images.length ? "lg:grid-cols-2 lg:gap-14" : ""
+          }`}
+        >
           <div>
-            <div className="font-display text-base font-semibold text-foreground">
-              {AUTHOR.name}
+            {/* Author row */}
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-muted sm:h-12 sm:w-12">
+                <img
+                  src={AUTHOR.avatar}
+                  alt={AUTHOR.name}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div>
+                <div className="font-display text-base font-semibold text-foreground">
+                  {AUTHOR.name}
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  {formatDate(post.publishedAt)}
+                </div>
+              </div>
             </div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
-              {formatDate(post.publishedAt)}
-            </div>
+
+            {/* Title */}
+            <h1 className="mt-6 max-w-3xl text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:mt-8 sm:text-4xl lg:text-5xl">
+              {post.title}
+            </h1>
           </div>
-        </div>
 
-        {/* Title */}
-        <h1 className="mt-8 font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-          {post.title}
-        </h1>
-
-        {/* Image / Placeholder */}
-        {images.length > 0 ? (
-          <div className="mt-8 space-y-4">
+          {/* Image / Placeholder */}
+          {images.length > 0 ? (
+            <div className="space-y-4">
             {images.map((image, index) => (
-              <figure key={`${image.url}-${index}`} className="overflow-hidden rounded-xl">
+              <figure
+                key={`${image.url}-${index}`}
+                className="mx-auto w-full overflow-hidden rounded-xl bg-muted/20"
+              >
                 {image.url === PLACEHOLDER ? (
                   <ImagePlaceholder />
                 ) : (
                   <img
                     src={image.url}
                     alt={image.alt ?? ""}
-                    className="w-full rounded-xl object-cover"
-                    style={{ aspectRatio: "16/9" }}
+                    className="mx-auto block h-auto max-h-[75vh] w-full object-contain"
                   />
                 )}
                 {image.caption ? (
-                  <figcaption className="mt-2 text-sm text-muted-foreground">
+                  <figcaption className="px-4 py-3 text-sm text-muted-foreground sm:px-5">
                     {image.caption}
                   </figcaption>
                 ) : null}
               </figure>
             ))}
-          </div>
-        ) : null}
+            </div>
+          ) : null}
+        </header>
 
-        {/* Body */}
-        <div
-          className="mt-8 space-y-4 text-base leading-relaxed [&_p]:text-muted-foreground [&_p]:leading-relaxed"
-          dangerouslySetInnerHTML={{ __html: renderBody(post.body) }}
-        />
+        <div className="mt-10 sm:mt-14 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(17rem,1fr)] lg:gap-14">
+          {/* Body */}
+          <div
+            className="space-y-5 text-base sm:text-lg [&_h2:first-child]:mt-0 [&_li]:leading-7 [&_ul]:ml-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:text-foreground"
+            dangerouslySetInnerHTML={{ __html: renderBody(post.body) }}
+          />
+
+          <aside className="mt-12 bg-muted/40 p-5 sm:p-7 lg:sticky lg:top-10 lg:mt-0 lg:self-start">
+            <h2 className="font-display text-xl font-semibold text-foreground sm:text-2xl">
+              More news
+            </h2>
+            <ul className="mt-5 space-y-5">
+              {moreNews.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/news/${item.slug}`}
+                    className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    <span className="block font-display text-base font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
+                      {item.title}
+                    </span>
+                    <span className="mt-1 block text-sm text-muted-foreground">
+                      {formatDate(item.publishedAt)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
       </article>
     </div>
   );
