@@ -41,6 +41,20 @@ export const PLACEHOLDER = "placeholder";
 
 const posts: NewsPost[] = [
   {
+    slug: "philippines-wins-most-innovative-idea-award-at-enactus-world-cup-2026",
+    title:
+      "Philippines Wins Most Innovative Idea Award at the Enactus World Cup 2026 in São Paulo",
+    body:
+      "São Paulo, Brazil — The Philippines brought home the Most Innovative Idea Award in the Early Stage Competition at the Enactus World Cup 2026, held on November 16–19, 2026 at Distrito Anhembi in São Paulo, Brazil.\n\nThe award went to Pili Seal®, a venture by Mapúa University – Intramuros that uses the pili tree, a crop native to the Philippines, for aviation applications. The team competed against national champions from around the world, presenting before global business leaders and judges at the world's largest youth social entrepreneurship competition.\n\n## The team\n\n- Engr. Mark Kennedy E. Bantugon\n- Sheena Mae L. De Leon\n- Sherald G. Agustin\n\n**Faculty adviser:** Dr. Jeremiah C. Millare\n\n## From Manila to São Paulo\n\nThe Mapúa team earned its place on the world stage at the Enactus Philippines National Competition and Innovation Summit 2026, held on October 9–10, 2026 at De La Salle University Manila. Before the national competition, the team took part in Enactus Philippines' National Capacity-Building Program, a five-session series run with innovation partners from Luzon, the Visayas and Mindanao.\n\nIn São Paulo, the team was joined by the Enactus Philippines delegation led by Mr. Saje Miguel Molato, CEO and Country Lead; Mr. Kristoni Go, COO and Country Director; and Ms. Paula Claire Cuasay, Programs Associate. Beyond the competition, the delegation hosted a Philippine booth that showcased Filipino culture to teams from around the world, and paid a courtesy call to the Philippine Honorary Consulate in São Paulo.\n\n## Support from the Philippine government\n\nAhead of the competition, the Embassy of the Philippines in Brasília, through Ambassador Patrick John U. Hilado, formally congratulated and acknowledged the delegation, recognizing the team's “pioneering work in utilizing the pili tree for aviation applications.” The Philippine Honorary Consulate in São Paulo, led by Dr. Masato Ninomiya, extended assistance to the delegation throughout its stay.\n\n## With thanks to our partners\n\nEnactus Philippines thanks Khan Academy Philippines, co-presenter of the Enactus Philippines National Competition and Innovation Summit 2026; the Lasallian Social Enterprise for Economic Development (LSEED) Center of De La Salle University, its co-host; the Department of Tourism, for supporting the Philippine showcase in São Paulo; Mapúa University; and the Enactus Global community.\n\nThe win shows that Filipino student innovators, driven by purpose, can create solutions that matter to the world.",
+    excerpt:
+      "Mapúa University – Intramuros brought home the Most Innovative Idea Award for Pili Seal®, a pili-tree-based aviation venture developed for the Enactus World Cup 2026.",
+    category: "announcements",
+    imageUrl: "/SaoPaolo.png",
+    imageAlt:
+      "The Philippine delegation at the Enactus World Cup 2026 in São Paulo",
+    publishedAt: "2026-11-20T08:00:00Z",
+  },
+  {
     slug: "enactus-philippines-officially-relaunches-july-2026",
     title: "Enactus Philippines Is Officially Back",
     body:
