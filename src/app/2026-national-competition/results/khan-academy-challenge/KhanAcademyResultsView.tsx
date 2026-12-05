@@ -136,13 +136,24 @@ export default function KhanAcademyResultsView() {
             National Competition 2026
           </Link>
 
-          <div className="mt-7">
-            <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
-              Khan Academy Challenge Results
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              National Competition 2026 · Khan Academy Challenge
-            </p>
+          <div className="relative mt-5 grid grid-cols-1 items-center gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6 md:mt-6 md:gap-x-8">
+            <div className="relative z-10 min-w-0">
+              <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+                Khan Academy Challenge Results
+              </h1>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                National Competition 2026 · Khan Academy Challenge
+              </p>
+            </div>
+            <Image
+              src="/khan-academy-logo.svg"
+              alt="Khan Academy"
+              width={900}
+              height={248}
+              sizes="(max-width: 639px) 176px, (max-width: 767px) 224px, (max-width: 1023px) 288px, 320px"
+              loading="eager"
+              className="pointer-events-none absolute right-0 top-[-4.5rem] z-0 h-auto w-44 object-contain opacity-23 sm:relative sm:right-auto sm:top-auto sm:z-auto sm:w-56 sm:opacity-100 md:w-72 lg:w-80"
+            />
           </div>
         </div>
       </section>

@@ -15,6 +15,8 @@ import {
 import { getNewsPosts } from "@/lib/news-data";
 import { sdgGoals } from "@/lib/sdg";
 import { PhilippinesMap } from "@/components/PhilippinesMap";
+import { HomeAnimations } from "./HomeAnimations";
+import { HomeNews } from "./HomeNews";
 
 const impact = [
   { value: "800+", label: "Partner universities" },
@@ -101,25 +103,32 @@ const homeSdgGoals = sdgGoals.filter((goal) =>
   [4, 8, 12, 13].includes(goal.id),
 );
 
-function formatDate(date: string) {
-  return new Intl.DateTimeFormat("en-PH", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(date));
-}
-
 export default function Home() {
-  const news = getNewsPosts().slice(0, 2).map((post) => ({
-    ...post,
-    headline:
-      post.slug === "pyis-2026-enactus-philippines-national-competition"
-        ? "PYIS and Nationals Join"
-        : "Enactus Returns in 2026",
-  }));
+  const news = getNewsPosts()
+    .flatMap((post) => {
+      const image = post.imageUrl ?? post.images?.[0]?.url;
+      if (!image) return [];
+
+      return [
+        {
+          slug: post.slug,
+          title: post.title,
+          excerpt: post.excerpt,
+          category: post.category,
+          publishedAt: post.publishedAt,
+          image,
+          imageAlt:
+            post.imageAlt ??
+            post.images?.find((postImage) => postImage.url === image)?.alt ??
+            post.title,
+        },
+      ];
+    })
+    .slice(0, 4);
 
   return (
     <div className="home-page">
+      <HomeAnimations />
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-photo home-hero-map">
           <PhilippinesMap />
@@ -152,12 +161,12 @@ export default function Home() {
 
       <section className="home-impact" id="our-impact" aria-labelledby="impact-title">
         <div className="home-impact-intro">
-          <h2 id="impact-title">A network in action</h2>
-          <p>Students turning entrepreneurial action into measurable change.</p>
+          <h2 id="impact-title" data-home-reveal>A network in action</h2>
+          <p data-home-reveal>Students turning entrepreneurial action into measurable change.</p>
         </div>
         <div className="home-impact-stats">
           {impact.map((stat) => (
-            <div className="home-impact-stat" key={stat.label}>
+            <div className="home-impact-stat" data-home-reveal key={stat.label}>
               <p className="home-stat-value">{stat.value}</p>
               <p className="home-stat-label">{stat.label}</p>
             </div>
@@ -167,17 +176,17 @@ export default function Home() {
 
       <section className="home-story" aria-labelledby="story-title">
         <div className="home-story-copy">
-          <h2 id="story-title">Business for good.</h2>
-          <p className="home-story-lead">
+          <h2 id="story-title" data-home-reveal>Business for good.</h2>
+          <p className="home-story-lead" data-home-reveal>
             Enactus is a global network of students who use entrepreneurship to
             address social, environmental and economic challenges.
           </p>
-          <p>
+          <p data-home-reveal>
             In the Philippines, campus teams work alongside communities to
             develop practical ventures, learn by doing and build a more
             sustainable future.
           </p>
-          <div className="home-story-focus" aria-label="Explore the challenges Enactus addresses">
+          <div className="home-story-focus" aria-label="Explore the challenges Enactus addresses" data-home-reveal>
             <h3>Choose a challenge</h3>
             <details name="story-focus">
               <summary>Social</summary>
@@ -192,11 +201,11 @@ export default function Home() {
               <p>Build ventures that help address economic challenges.</p>
             </details>
           </div>
-          <Link className="home-inline-link" href="/about">
+          <Link className="home-inline-link" href="/about" data-home-reveal>
             Get to know Enactus <ArrowRight aria-hidden="true" size={18} />
           </Link>
         </div>
-        <figure className="home-story-photo">
+        <figure className="home-story-photo" data-home-reveal="image">
           <Image
             src="/ENACTUSSLIDESHOW/3.jpg"
             alt="Enactus Philippines representatives at a memorandum of agreement signing"
@@ -211,14 +220,14 @@ export default function Home() {
       <section className="home-sdg" aria-labelledby="sdg-title">
         <div className="home-sdg-heading">
           <div className="home-sdg-copy">
-            <p className="home-sdg-kicker">UN SDGs in focus</p>
-            <h2 id="sdg-title">Global goals. Local action.</h2>
-            <p>
+            <p className="home-sdg-kicker" data-home-reveal>UN SDGs in focus</p>
+            <h2 id="sdg-title" data-home-reveal>Global goals. Local action.</h2>
+            <p data-home-reveal>
               The UN Sustainable Development Goals offer a shared framework
               for the challenges student ventures work to address.
             </p>
           </div>
-          <div className="home-sdg-meta">
+          <div className="home-sdg-meta" data-home-reveal>
             <div className="home-sdg-pills" aria-label="Primary strands of impact">
               <span>People</span>
               <span>Planet</span>
@@ -233,6 +242,7 @@ export default function Home() {
           {homeSdgGoals.map((goal) => (
             <a
               className="home-sdg-goal"
+              data-home-reveal
               href={goal.href}
               key={goal.id}
               target="_blank"
@@ -262,9 +272,9 @@ export default function Home() {
 
       <section className="home-pathways" aria-labelledby="pathways-title">
         <div className="home-pathways-intro">
-          <h2 id="pathways-title">There is a place for you here.</h2>
-          <p>Choose where you want to take part in the movement.</p>
-          <Link className="home-pathways-contact" href="/contact">
+          <h2 id="pathways-title" data-home-reveal>There is a place for you here.</h2>
+          <p data-home-reveal>Choose where you want to take part in the movement.</p>
+          <Link className="home-pathways-contact" href="/contact" data-home-reveal>
             Talk with our team <ArrowRight aria-hidden="true" size={18} />
           </Link>
         </div>
@@ -272,6 +282,7 @@ export default function Home() {
           {pathways.map((pathway) => (
             <Link
               className={`home-pathway home-pathway-${pathway.slug}`}
+              data-home-reveal
               href={pathway.href}
               key={pathway.title}
             >
@@ -293,10 +304,10 @@ export default function Home() {
       <section className="home-venture" aria-labelledby="venture-title">
         <div className="home-section-heading home-venture-heading">
           <div>
-            <h2 id="venture-title">Local need. Lasting venture.</h2>
-            <p>Good work begins with listening, grows through action and keeps learning.</p>
+            <h2 id="venture-title" data-home-reveal>Local need. Lasting venture.</h2>
+            <p data-home-reveal>Good work begins with listening, grows through action and keeps learning.</p>
           </div>
-          <Link className="home-inline-link" href="/university-engagement">
+          <Link className="home-inline-link" href="/university-engagement" data-home-reveal>
             Explore our programs <ArrowRight aria-hidden="true" size={18} />
           </Link>
         </div>
@@ -304,6 +315,7 @@ export default function Home() {
           {ventureStages.map((stage) => (
             <Link
               className="home-venture-item"
+              data-home-reveal
               href="/university-engagement"
               key={stage.title}
             >
@@ -336,7 +348,7 @@ export default function Home() {
 
       <section className="home-co-presented" aria-labelledby="home-competition-title">
         <div className="home-co-presented-copy">
-          <h2 id="home-competition-title">
+          <h2 id="home-competition-title" data-home-reveal>
             <Link
               className="home-co-presented-title"
               href="/2026-national-competition"
@@ -345,12 +357,12 @@ export default function Home() {
               <ArrowRight aria-hidden="true" size={25} />
             </Link>
           </h2>
-          <p>
+          <p data-home-reveal>
             A national stage for student ventures to share ideas, learn, and
             create lasting impact in their communities.
           </p>
         </div>
-        <figure className="home-co-presented-poster">
+        <figure className="home-co-presented-poster" data-home-reveal="image">
           <Image
             src="/enactus nat comp.png"
             alt="Enactus Philippines National Competition 2026 poster"
@@ -359,7 +371,7 @@ export default function Home() {
             sizes="(max-width: 700px) 60vw, (max-width: 1050px) 28vw, 20vw"
           />
         </figure>
-        <div className="home-co-presented-partner">
+        <div className="home-co-presented-partner" data-home-reveal>
           <span>Co-presented with</span>
           <Image
             src="/khan-academy-logo.svg"
@@ -374,18 +386,18 @@ export default function Home() {
 
       <section className="home-partners" aria-labelledby="partners-title">
         <div className="home-partners-intro">
-          <h2 id="partners-title">Stronger together.</h2>
-          <p>
+          <h2 id="partners-title" data-home-reveal>Stronger together.</h2>
+          <p data-home-reveal>
             Our partners help student ventures access the support, expertise and
             connections they need to grow.
           </p>
-          <Link className="home-inline-link" href="/partners">
+          <Link className="home-inline-link" href="/partners" data-home-reveal>
             Meet our partners <ArrowRight aria-hidden="true" size={18} />
           </Link>
         </div>
         <div className="home-partner-logos" aria-label="Enactus Philippines partners">
           {partners.map((partner) => (
-            <div className="home-partner-logo" key={partner.src}>
+            <div className="home-partner-logo" data-home-reveal key={partner.src}>
               <Image
                 src={partner.src}
                 alt={partner.alt}
@@ -402,46 +414,29 @@ export default function Home() {
         <div className="home-section-heading">
           <div>
             <div className="home-news-title">
-              <h2 id="news-title">Latest from our network.</h2>
+              <h2 id="news-title" data-home-reveal>Latest from our network.</h2>
               <span className="home-news-network-icon" aria-hidden="true">
                 <Network size={25} strokeWidth={1.8} />
               </span>
             </div>
-            <p>Updates from across our network.</p>
+            <p data-home-reveal>Updates from across our network.</p>
           </div>
-          <Link className="home-inline-link" href="/news">
+          <Link className="home-inline-link" href="/news" data-home-reveal>
             All news <ArrowRight aria-hidden="true" size={18} />
           </Link>
         </div>
-        <div className="home-news-list">
-          {news.map((post) => (
-            <article className="home-news-item" key={post.slug}>
-              <p className="home-news-date">{formatDate(post.publishedAt)}</p>
-              <div>
-                <h3><Link href={`/news/${post.slug}`}>{post.headline}</Link></h3>
-                <p>{post.excerpt}</p>
-              </div>
-              <Link
-                className="home-news-arrow"
-                href={`/news/${post.slug}`}
-                aria-label={`Read ${post.title}`}
-              >
-                <ArrowUpRight aria-hidden="true" size={21} />
-              </Link>
-            </article>
-          ))}
-        </div>
+        <HomeNews posts={news} />
       </section>
 
       <section className="home-join" aria-labelledby="join-title">
         <div className="home-join-copy">
-          <h2 id="join-title">Build a better Philippines.</h2>
-          <p>
+          <h2 id="join-title" data-home-reveal>Build a better Philippines.</h2>
+          <p data-home-reveal>
             Bring your ideas, experience or partnership to a network turning
             entrepreneurial action into community impact.
           </p>
         </div>
-        <Link className="home-button home-join-button" href="/contact">
+        <Link className="home-button home-join-button" href="/contact" data-home-reveal>
           Get involved <ArrowUpRight aria-hidden="true" size={18} />
         </Link>
       </section>

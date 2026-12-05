@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, TriangleAlert, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, TriangleAlert } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Competitions | Enactus Philippines",
@@ -8,111 +9,180 @@ export const metadata: Metadata = {
     "Enactus Philippines competitions — from the Core Competition to the Early Stage Collaboration Track. Find your path to compete, collaborate, and create impact.",
 };
 
+const coreHighlights = [
+  "13 comprehensive sections",
+  "Real-world project examples",
+  "Impact definitions and measurement",
+  "FAQ with 15 common questions",
+];
+
+const earlyStageHighlights = [
+  "Designed for first- and second-year teams",
+  "Structured mentorship and workshops",
+  "Six award categories",
+  "A pathway to the Main Competition",
+];
+
 export default function CompetitionsLanding() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* ─── HERO ─── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/10">
-        <div
-          className="absolute inset-0 grid-bg opacity-[0.04]"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 sm:px-6 lg:px-8 pb-16 md:pb-20 pt-20 md:pt-28 text-center sm:pb-28 sm:pt-36">
-          <span className="mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+    <main className="bg-white text-foreground">
+      <section
+        aria-labelledby="competitions-title"
+        className="py-12 sm:py-16 lg:py-20"
+      >
+        <div className="shell">
+          <h1
+            id="competitions-title"
+            className="whitespace-nowrap text-[clamp(2.6rem,10.8vw,11rem)] font-bold leading-[0.92] tracking-[-0.065em]"
+          >
             Competitions
-          </span>
-          <h1 className="max-w-4xl text-hero font-bold leading-[1.1] tracking-tight">
-            Where teams prove their
-            <br />
-            <span className="text-foreground/40">impact.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Two tracks, one mission: empowering Filipino students to create
-            positive change through entrepreneurial action. Choose your path
-            below.
-          </p>
+          <div className="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-12 sm:items-end lg:mt-20">
+            <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground sm:col-span-8 sm:text-xl lg:text-2xl">
+              Two ways for Filipino student teams to turn entrepreneurial
+              projects into measurable impact.
+            </p>
+            <Link
+              href="#tracks"
+              className="inline-flex min-h-12 w-fit items-center gap-3 bg-foreground px-6 py-3 text-sm font-semibold text-background transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:col-span-4 sm:justify-self-end"
+            >
+              Explore the tracks
+              <ArrowDown aria-hidden="true" size={18} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* ─── TRACK CARDS ─── */}
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pb-16 md:pb-24">
-        <div className="grid gap-8 md:grid-cols-2">
-          {/* Main Competition Card */}
-          <Link
-            href="/competitions/handbook"
-            className="group relative rounded-2xl border border-border/60 bg-gradient-to-b from-muted/5 to-muted/10 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
-          >
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-              <BookOpen className="h-6 w-6 text-primary" />
-            </div>
-            <h2 className="text-2xl font-semibold tracking-tight">
+      <section
+        id="tracks"
+        aria-labelledby="core-title"
+        className="scroll-mt-20 bg-[#17263b] text-white"
+      >
+        <div className="shell grid gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-20">
+          <div className="lg:col-span-5">
+            <h2
+              id="core-title"
+              className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+            >
               Core Competition
             </h2>
-            <span className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-600">
-              <TriangleAlert className="h-3.5 w-3.5 text-amber-500" />
-              On Hold for Philippines 2026
-            </span>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              The complete guide to the Enactus Core Competition. Learn about
-              the judging criterion, presentation format, reporting
-              requirements, and how to prepare your team for the National
-              Competition and Enactus World Cup.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+              The complete guide to the Enactus Core Competition: judging
+              criteria, presentation format, reporting requirements, and
+              preparation for the National Competition and Enactus World Cup.
             </p>
-            <ul className="mt-5 space-y-1.5 text-sm text-muted-foreground">
-              {[
-                "13 comprehensive sections",
-                "Real-world project examples",
-                "Impact definitions & measurement",
-                "FAQ with 15 common questions",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="h-1 w-1 rounded-full bg-primary/60" />
+            <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-primary">
+              <TriangleAlert aria-hidden="true" size={17} />
+              On hold for Philippines 2026
+            </p>
+            <ul className="mt-6 grid gap-x-6 gap-y-3 text-sm leading-relaxed text-white/80 sm:grid-cols-2">
+              {coreHighlights.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                  />
                   {item}
                 </li>
               ))}
             </ul>
-            <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary transition-all group-hover:gap-2">
-              View Core Competition
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-
-          {/* Early Stage Track Card */}
-          <Link
-            href="/competitions/early-stage-collaboration"
-            className="group relative rounded-2xl border border-border/60 bg-gradient-to-b from-muted/5 to-muted/10 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
-          >
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-              <Users className="h-6 w-6 text-primary" />
+            <Link
+              href="/competitions/handbook"
+              className="group mt-8 inline-flex min-h-12 items-center gap-3 bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              View the Core Competition guide
+              <ArrowRight
+                aria-hidden="true"
+                size={18}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
+          <div className="grid h-64 min-w-0 grid-cols-[1.4fr_1fr] gap-3 sm:h-96 lg:col-span-7 lg:h-[560px] lg:gap-4">
+            <div className="relative min-w-0 overflow-hidden">
+              <Image
+                src="/summit-photos/5.jpg"
+                alt="An Enactus student presents a sustainability project on stage"
+                fill
+                sizes="(min-width: 1024px) 38vw, 56vw"
+                className="object-cover"
+              />
             </div>
-            <h2 className="text-2xl font-semibold tracking-tight">
+            <div className="relative min-w-0 overflow-hidden">
+              <Image
+                src="/summit-photos/4.jpg"
+                alt="Competition participants listen to a presentation"
+                fill
+                sizes="(min-width: 1024px) 28vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="early-stage-title"
+        className="bg-primary text-primary-foreground"
+      >
+        <div className="shell grid gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-20">
+          <div className="order-2 grid h-64 min-w-0 grid-cols-[1.4fr_1fr] gap-3 sm:h-96 lg:order-1 lg:col-span-7 lg:h-[560px] lg:gap-4">
+            <div className="relative min-w-0 overflow-hidden">
+              <Image
+                src="/summit-photos/9.jpg"
+                alt="Three Enactus participants pose with an award on stage"
+                fill
+                sizes="(min-width: 1024px) 38vw, 56vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative min-w-0 overflow-hidden">
+              <Image
+                src="/summit-photos/10.jpg"
+                alt="Student teams gather on stage during the competition awards"
+                fill
+                sizes="(min-width: 1024px) 28vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+          <div className="order-1 lg:order-2 lg:col-span-5">
+            <h2
+              id="early-stage-title"
+              className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+            >
               Early Stage Track
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              A supportive competition track for emerging Enactus teams. Gain
-              experience, receive mentorship, and build toward the Main
-              Competition in a low-pressure environment.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-primary-foreground/80 sm:text-lg">
+              A supportive competition for emerging Enactus teams to gain
+              experience, learn with mentors, and build toward the Main
+              Competition.
             </p>
-            <ul className="mt-5 space-y-1.5 text-sm text-muted-foreground">
-              {[
-                "Ideal for first- and second-year teams",
-                "Structured mentorship & workshops",
-                "6 award categories",
-                "Pathway to the Main Competition",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="h-1 w-1 rounded-full bg-primary/60" />
+            <ul className="mt-6 grid gap-x-6 gap-y-3 text-sm leading-relaxed sm:grid-cols-2">
+              {earlyStageHighlights.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary-foreground"
+                  />
                   {item}
                 </li>
               ))}
             </ul>
-            <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary transition-all group-hover:gap-2">
-              View Track Details
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
+            <Link
+              href="/competitions/early-stage-collaboration"
+              className="group mt-8 inline-flex min-h-12 items-center gap-3 bg-foreground px-6 py-3 text-sm font-semibold text-background transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+            >
+              View Early Stage Track
+              <ArrowRight
+                aria-hidden="true"
+                size={18}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

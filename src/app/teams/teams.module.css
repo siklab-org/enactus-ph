@@ -79,7 +79,8 @@
 
 .browseLink:focus-visible,
 .contact > a:focus-visible,
-.islandNav a:focus-visible {
+.islandNav a:focus-visible,
+.islandNav button:focus-visible {
   outline: 3px solid #17263b;
   outline-offset: 4px;
 }
@@ -141,7 +142,8 @@
   margin-bottom: 36px;
 }
 
-.islandNav a {
+.islandNav a,
+.islandNav button {
   display: flex;
   min-height: 78px;
   align-items: center;
@@ -150,15 +152,30 @@
   padding: 18px 22px;
   color: #17263b;
   background: #e9edf0;
+  border: 0;
+  font: inherit;
   font-size: 16px;
   font-weight: 650;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 180ms ease, transform 180ms ease;
 }
 
-.islandNav a:hover {
+.islandNav a:hover,
+.islandNav button:hover {
   background: #f5c52e;
   transform: translateY(-2px);
+}
+
+.islandNav button.islandNavSelected,
+.islandNav button.islandNavSelected:hover {
+  background: #17263b;
+  color: #fff;
+}
+
+.islandNav .islandNavSelected span:last-child {
+  color: #e2e8eb;
 }
 
 .islandNav a span:last-child {
@@ -352,7 +369,8 @@
     gap: 6px;
   }
 
-  .islandNav a {
+  .islandNav a,
+  .islandNav button {
     min-height: 62px;
     padding: 14px 18px;
   }
@@ -383,9 +401,116 @@
     padding-inline: 18px;
   }
 
-  .islandNav a {
+  .islandNav a,
+  .islandNav button {
     align-items: flex-start;
     flex-direction: column;
     gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-motion-ready="true"] [data-teams-reveal] {
+    transition:
+      opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .page[data-motion-ready="true"]
+    [data-teams-reveal]:not([data-teams-revealed="true"]) {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .page[data-motion-ready="true"]
+    [data-teams-reveal="map"]:not([data-teams-revealed="true"]) {
+    transform: scale(0.97);
+  }
+
+  .heroCopy > [data-teams-reveal]:nth-child(2) {
+    --reveal-delay: 80ms;
+  }
+
+  .heroCopy > [data-teams-reveal]:nth-child(3) {
+    --reveal-delay: 160ms;
+  }
+
+  .heroCopy > [data-teams-reveal]:nth-child(4) {
+    --reveal-delay: 240ms;
+  }
+
+  .heroCopy > [data-teams-reveal]:nth-child(5) {
+    --reveal-delay: 320ms;
+  }
+
+  .mapPanel {
+    --reveal-delay: 180ms;
+  }
+
+  .directoryHeader > p {
+    --reveal-delay: 100ms;
+  }
+
+  .provinceGrid > .province:nth-child(4n + 2) {
+    --reveal-delay: 70ms;
+  }
+
+  .provinceGrid > .province:nth-child(4n + 3) {
+    --reveal-delay: 140ms;
+  }
+
+  .provinceGrid > .province:nth-child(4n) {
+    --reveal-delay: 210ms;
+  }
+
+  .province li[data-teams-reveal]:nth-child(6n + 2) {
+    --reveal-delay: 55ms;
+  }
+
+  .province li[data-teams-reveal]:nth-child(6n + 3) {
+    --reveal-delay: 110ms;
+  }
+
+  .province li[data-teams-reveal]:nth-child(6n + 4) {
+    --reveal-delay: 165ms;
+  }
+
+  .province li[data-teams-reveal]:nth-child(6n + 5) {
+    --reveal-delay: 220ms;
+  }
+
+  .province li[data-teams-reveal]:nth-child(6n) {
+    --reveal-delay: 275ms;
+  }
+
+  .contact > a:active,
+  .browseLink:active,
+  .islandNav a:active,
+  .islandNav button:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browseLink,
+  .contact > a,
+  .islandNav a,
+  .islandNav button {
+    transition: none;
+  }
+
+  .browseLink:hover,
+  .contact > a:hover {
+    gap: 12px;
+  }
+
+  .islandNav a:hover,
+  .islandNav button:hover,
+  .contact > a:active,
+  .browseLink:active,
+  .islandNav a:active,
+  .islandNav button:active {
+    transform: none;
   }
 }

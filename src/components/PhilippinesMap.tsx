@@ -8,6 +8,7 @@ import {
   mapViewBox,
   type IslandGroup,
 } from "@/lib/enactus-universities";
+import { useTeamsExplorer } from "@/app/teams/TeamsExplorerContext";
 import { sdgGoals } from "@/lib/sdg";
 import styles from "./PhilippinesMap.module.css";
 
@@ -28,6 +29,7 @@ function isIslandGroup(value: string): value is IslandGroup {
 }
 
 export function PhilippinesMap() {
+  const { selectedIsland, setSelectedIsland } = useTeamsExplorer();
   const rootRef = useRef<HTMLDivElement>(null);
   const mapFrameRef = useRef<HTMLDivElement>(null);
   const svgHostRef = useRef<HTMLDivElement>(null);
@@ -43,7 +45,6 @@ export function PhilippinesMap() {
   const [mapError, setMapError] = useState<string | null>(null);
   const [mapCanvasSize, setMapCanvasSize] = useState<{ width: number; height: number } | null>(null);
   const [mapReady, setMapReady] = useState(false);
-  const [selectedIsland, setSelectedIsland] = useState<IslandGroup | null>(null);
   const [hoveredUniversityId, setHoveredUniversityId] = useState<string | null>(null);
   const [pinnedUniversityId, setPinnedUniversityId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1.25);

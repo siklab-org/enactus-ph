@@ -105,7 +105,7 @@ export default function HandbookPage() {
       {/* ─── HERO ─── */}
       <section className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/10">
         <div className="absolute inset-0 grid-bg opacity-[0.04]" aria-hidden="true" />
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-16 md:pb-20 pt-20 md:pt-28 text-center sm:pb-28 sm:pt-36">
+        <div className="relative mx-auto max-w-screen-2xl px-4 pb-12 pt-14 text-left sm:px-6 sm:pb-14 sm:pt-16 lg:px-8 lg:pb-16 lg:pt-20">
           <Link
             href="/competitions"
             className="mb-6 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground"
@@ -121,7 +121,7 @@ export default function HandbookPage() {
             <br />
             <span className="text-foreground/40">Official Guide</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Never doubt that a small group of thoughtful, committed people can
             change the world. Indeed, it&apos;s the only thing that ever has.
             <br />
@@ -131,7 +131,7 @@ export default function HandbookPage() {
       </section>
 
       {/* ─── ON HOLD NOTICE ─── */}
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-8">
+      <div className="mx-auto max-w-screen-2xl px-4 pb-6 sm:px-6 lg:px-8">
         <div className="rounded-xl border-2 border-amber-500/30 bg-amber-500/10 px-5 py-6 shadow-sm">
           <span className="inline-flex items-center gap-2 text-sm font-bold text-amber-600">
             <TriangleAlert className="h-4 w-4 text-amber-500" />
@@ -163,12 +163,12 @@ export default function HandbookPage() {
       </div>
 
       {/* ─── TABLE OF CONTENTS ─── */}
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <nav className="mb-12 rounded-xl border border-border/60 bg-muted/10 p-5">
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-8 px-4 pb-12 sm:px-6 lg:px-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-10 xl:px-10 xl:pb-16">
+        <nav className="rounded-xl border border-border/60 bg-muted/10 p-5 xl:sticky xl:top-24 xl:mb-0 xl:max-h-[calc(100vh-7rem)] xl:self-start xl:overflow-y-auto">
           <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
             In this guide
           </p>
-          <ul className="space-y-1">
+          <ul className="space-y-1 md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-1 md:space-y-0 xl:block">
             {[
               { id: "welcome", label: "Welcome" },
               { id: "journey", label: "Your Competition Journey" },
@@ -196,10 +196,8 @@ export default function HandbookPage() {
             ))}
           </ul>
         </nav>
-      </div>
-
-      {/* ─── HANDBOOK CONTENT ─── */}
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-16 md:pb-24">
+        {/* ─── HANDBOOK CONTENT ─── */}
+        <div className="min-w-0">
         <ImageCredit
           src="/competitions/team.webp"
           alt="Team"
@@ -247,7 +245,7 @@ export default function HandbookPage() {
           </Body>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 2: YOUR COMPETITION JOURNEY ═══ */}
         <section id="journey" className="scroll-mt-24">
@@ -309,7 +307,7 @@ export default function HandbookPage() {
           </Body>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 3: TEAM & COMPETITION GUIDELINES ═══ */}
         <section id="guidelines" className="scroll-mt-24">
@@ -381,7 +379,7 @@ export default function HandbookPage() {
           />
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 4: MANDATORY REPORTING ═══ */}
         <section id="reporting" className="scroll-mt-24">
@@ -472,7 +470,7 @@ export default function HandbookPage() {
           </Body>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 5: THE ENACTUS PROJECT CRITERION ═══ */}
         <section id="criterion" className="scroll-mt-24">
@@ -629,7 +627,7 @@ export default function HandbookPage() {
           </TipCard>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 6: DEVELOPING YOUR PROJECT ═══ */}
         <section id="developing" className="scroll-mt-24">
@@ -716,7 +714,7 @@ export default function HandbookPage() {
           </Body>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 7: IMPACT DEFINITIONS ═══ */}
         <section id="impact-defs" className="scroll-mt-24">
@@ -839,7 +837,7 @@ export default function HandbookPage() {
           </Body>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 8: PRESENTATION FORMAT ═══ */}
         <section id="format" className="scroll-mt-24">
@@ -913,7 +911,7 @@ export default function HandbookPage() {
           </Body>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 9: ANNUAL REPORT ═══ */}
         <section id="annual-report" className="scroll-mt-24">
@@ -1003,7 +1001,7 @@ export default function HandbookPage() {
           </Body>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 10: JUDGE PROCESS ═══ */}
         <section id="judge-process" className="scroll-mt-24">
@@ -1046,7 +1044,7 @@ export default function HandbookPage() {
           </div>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 11: IMPACT & FINANCIAL REPORTING REVIEW ═══ */}
         <section id="impact-review" className="scroll-mt-24">
@@ -1143,7 +1141,7 @@ export default function HandbookPage() {
           </Body>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 12: TOP TIPS ═══ */}
         <section id="top-tips" className="scroll-mt-24">
@@ -1151,7 +1149,7 @@ export default function HandbookPage() {
             Top Tips for the Impact &amp; Financial Reporting Review
           </h2>
 
-          <div className="mt-6 space-y-6">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <div className="rounded-lg border border-border/60 bg-muted/20 p-5">
               <p className="text-base font-semibold text-foreground">📋 Plan Ahead</p>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -1201,7 +1199,7 @@ export default function HandbookPage() {
           </Body>
         </section>
 
-        <hr className="my-12 border-border/40" />
+        <hr className="my-8 border-border/40 sm:my-10" />
 
         {/* ═══ SECTION 13: FAQ ═══ */}
         <section id="faq" className="scroll-mt-24">
@@ -1284,6 +1282,7 @@ export default function HandbookPage() {
             a="Yes, students who graduate in the same academic year can participate in the Enactus World Cup of that same year when they became national champions."
           />
         </section>
+        </div>
       </div>
 
       {/* ─── FOOTER NOTE ─── */}

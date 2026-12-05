@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, CalendarDays, Clock3, Video } from "lucide-react";
+import { CapacityBuildingAnimations } from "./CapacityBuildingAnimations";
 import styles from "./capacity-building.module.css";
 
 export const metadata: Metadata = {
@@ -129,20 +130,21 @@ const learningAreas = [
 
 export default function CapacityBuildingPage() {
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-capacity-page>
+      <CapacityBuildingAnimations />
       <section className={styles.hero} aria-labelledby="capacity-title">
         <div className={styles.heroCopy}>
-          <h1 id="capacity-title" className={styles.heroTitle}>
+          <h1 id="capacity-title" className={styles.heroTitle} data-cb-reveal>
             Build ideas
             <br />
             that go further.
           </h1>
-          <p className={styles.heroDescription}>
+          <p className={styles.heroDescription} data-cb-reveal>
             The Enactus Philippines National Capacity-Building Program brings
             student innovators together to strengthen their projects for the
             national stage.
           </p>
-          <div className={styles.heroActions}>
+          <div className={styles.heroActions} data-cb-reveal>
             <Link className={styles.primaryAction} href="#sessions">
               Explore sessions <ArrowDown aria-hidden="true" size={18} />
             </Link>
@@ -152,7 +154,7 @@ export default function CapacityBuildingPage() {
               Online via Zoom
             </span>
           </div>
-          <div className={styles.heroAudience}>
+          <div className={styles.heroAudience} data-cb-reveal>
             <span>Open to all</span>
             <p>
               Designed for the Top 60 Early-Stage Project Competition teams and
@@ -177,21 +179,21 @@ export default function CapacityBuildingPage() {
       </section>
 
       <section className={styles.intro} aria-labelledby="program-title">
-        <div className={styles.introTitleBlock}>
+        <div className={styles.introTitleBlock} data-cb-reveal>
           <h2 id="program-title">Learn across regions. Build for impact.</h2>
         </div>
         <div className={styles.introCopy}>
-          <p>
+          <p data-cb-reveal>
             From NCR to Davao, the Visayas, Luzon, and Mindanao, partners and
             practitioners bring different experience to one shared goal:
             helping student teams build solutions grounded in community needs.
           </p>
-          <p>
+          <p data-cb-reveal>
             Five live Zoom sessions run from September 25 to October 1. The
             program is open to everyone interested in strengthening an
             early-stage social enterprise.
           </p>
-          <Link className={styles.textLink} href="#sessions">
+          <Link className={styles.textLink} href="#sessions" data-cb-reveal>
             See the full program <ArrowDown aria-hidden="true" size={17} />
           </Link>
         </div>
@@ -199,29 +201,31 @@ export default function CapacityBuildingPage() {
 
       <section className={styles.learning} aria-labelledby="learning-title">
         <div className={styles.learningHeading}>
-          <h2 id="learning-title">What teams will build on</h2>
-          <p>
+          <h2 id="learning-title" data-cb-reveal>
+            What teams will build on
+          </h2>
+          <p data-cb-reveal>
             Practical learning for stronger projects, clearer stories, and
             solutions ready to grow.
           </p>
         </div>
         <ul className={styles.learningList}>
           {learningAreas.map((area) => (
-            <li key={area}>{area}</li>
+            <li key={area} data-cb-reveal>{area}</li>
           ))}
         </ul>
       </section>
 
       <section id="sessions" className={styles.sessions} aria-labelledby="sessions-title">
         <div className={styles.sessionsHeading}>
-          <div>
+          <div data-cb-reveal>
             <h2 id="sessions-title">
               Five sessions.
               <br />
               Shared purpose.
             </h2>
           </div>
-          <p>
+          <p data-cb-reveal>
             Each session runs from 5:00–7:00 PM via Zoom. Choose a session to
             view its details and join.
           </p>
@@ -232,15 +236,16 @@ export default function CapacityBuildingPage() {
             <article
               className={`${styles.session} ${session.number % 2 === 0 ? styles.sessionReverse : ""}`}
               key={session.number}
+              data-cb-reveal-group
             >
               <div className={styles.sessionCopy}>
-                <p className={styles.sessionDate}>
+                <p className={styles.sessionDate} data-cb-reveal>
                   Session {session.number} <span>{session.date}</span>
                 </p>
-                <h3>{session.title}</h3>
-                <p className={styles.sessionFocus}>{session.focus}</p>
-                <p className={styles.sessionPartner}>{session.partners}</p>
-                <div className={styles.speakers}>
+                <h3 data-cb-reveal>{session.title}</h3>
+                <p className={styles.sessionFocus} data-cb-reveal>{session.focus}</p>
+                <p className={styles.sessionPartner} data-cb-reveal>{session.partners}</p>
+                <div className={styles.speakers} data-cb-reveal>
                   <h4>Featuring</h4>
                   <ul>
                     {session.speakers.map((speaker) => (
@@ -251,7 +256,7 @@ export default function CapacityBuildingPage() {
                     ))}
                   </ul>
                 </div>
-                <div className={styles.sessionMeta}>
+                <div className={styles.sessionMeta} data-cb-reveal>
                   <span>
                     <Clock3 aria-hidden="true" size={17} />
                     5:00–7:00 PM
@@ -263,6 +268,7 @@ export default function CapacityBuildingPage() {
                 </div>
                 <a
                   className={styles.joinAction}
+                  data-cb-reveal
                   href={session.link}
                   target="_blank"
                   rel="noreferrer"
@@ -270,7 +276,7 @@ export default function CapacityBuildingPage() {
                   Join session <ArrowUpRight aria-hidden="true" size={17} />
                 </a>
               </div>
-              <div className={styles.sessionArtwork}>
+              <div className={styles.sessionArtwork} data-cb-reveal>
                 <Image
                   src={session.image}
                   alt={session.imageAlt}
@@ -287,28 +293,30 @@ export default function CapacityBuildingPage() {
 
       <section className={styles.partners} aria-labelledby="partners-title">
         <div className={styles.partnersIntro}>
-          <h2 id="partners-title">One country. Many ideas in motion.</h2>
-          <p>
+          <h2 id="partners-title" data-cb-reveal>
+            One country. Many ideas in motion.
+          </h2>
+          <p data-cb-reveal>
             Regional collaboration connects local knowledge with the tools
             student teams need to create sustainable impact.
           </p>
         </div>
         <div className={styles.partnerNames} aria-label="Program partners">
-          <span>IDEAS Davao</span>
-          <span>SCALE NCR</span>
-          <span>UMWAD</span>
-          <span>Fyrlab</span>
-          <span>SILLAG Region 1</span>
-          <span>Luzon Cluster</span>
-          <span>SICAD-SOX</span>
-          <span>Mindanao Cluster</span>
+          <span data-cb-reveal>IDEAS Davao</span>
+          <span data-cb-reveal>SCALE NCR</span>
+          <span data-cb-reveal>UMWAD</span>
+          <span data-cb-reveal>Fyrlab</span>
+          <span data-cb-reveal>SILLAG Region 1</span>
+          <span data-cb-reveal>Luzon Cluster</span>
+          <span data-cb-reveal>SICAD-SOX</span>
+          <span data-cb-reveal>Mindanao Cluster</span>
         </div>
-        <p className={styles.coPresenters}>
+        <p className={styles.coPresenters} data-cb-reveal>
           The Enactus Philippines National Competition and Innovation Summit
           2026 is co-presented by Khan Academy Philippines and co-hosted by the
           Lasallian Social Enterprise for Economic Development Center (LSEED).
         </p>
-        <div className={styles.mouNote}>
+        <div className={styles.mouNote} data-cb-reveal>
           <CalendarDays aria-hidden="true" size={23} />
           <p>
             The October 1 culmination also marks the ceremonial MOU signing
@@ -318,14 +326,14 @@ export default function CapacityBuildingPage() {
       </section>
 
       <section className={styles.closing} aria-labelledby="closing-title">
-        <div>
+        <div data-cb-reveal>
           <h2 id="closing-title">Bring your idea to the national stage.</h2>
           <p>
             Join the learning series and strengthen the work you are building
             for your community.
           </p>
         </div>
-        <Link className={styles.closingAction} href="#sessions">
+        <Link className={styles.closingAction} href="#sessions" data-cb-reveal>
           Choose a session <ArrowDown aria-hidden="true" size={18} />
         </Link>
       </section>

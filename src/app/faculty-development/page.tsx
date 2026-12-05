@@ -3,10 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { CountdownTimer } from "@/components/CountdownTimer";
 import {
   Building2,
-  Calendar,
   ChevronRight,
   Globe,
   GraduationCap,
@@ -28,11 +26,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import styles from "./faculty-development.module.css";
 
 export const metadata: Metadata = {
   title: "Faculty Development Program | Enactus Philippines",
   description:
-    "Enactus Philippines Faculty Fellows Program 2026 — a leadership fellowship for educators in entrepreneurship, innovation, and social impact.",
+    "The Enactus Philippines Faculty Fellows Program returns in 2027. Program dates and application details are coming soon.",
 };
 
 const objectives = [
@@ -73,22 +72,10 @@ const objectives = [
   },
 ];
 
-const sessions = [
-  {
-    day: 1,
-    date: "June 22, 2026",
-    title: "Sustainability and Social Impact",
-  },
-  {
-    day: 2,
-    date: "June 24, 2026",
-    title: "Design Thinking and Social Innovation",
-  },
-  {
-    day: 3,
-    date: "June 26, 2026",
-    title: "Mentoring Student Innovators and Building High-Performing Teams",
-  },
+const inauguralSessions = [
+  "Sustainability and Social Impact",
+  "Design Thinking and Social Innovation",
+  "Mentoring Student Innovators and Building High-Performing Teams",
 ];
 
 const participants = [
@@ -140,8 +127,6 @@ const competencies = [
 ];
 
 export default function FacultyDevelopment() {
-  const deadline = new Date("2026-06-19T23:59:00+08:00");
-
   return (
     <div className="min-h-screen bg-background">
       {/* ─── HERO ─── */}
@@ -151,13 +136,13 @@ export default function FacultyDevelopment() {
           <>
             Faculty Fellows
             <br />
-            <span className="text-foreground/40">Program 2026</span>
+            <span className="text-foreground/40">Program 2027</span>
           </>
         }
         subtitle="Leading Innovation, Entrepreneurship, and Social Impact in Higher Education"
       />
 
-      {/* ─── APPLY NOW BANNER ─── */}
+      {/* ─── 2027 PROGRAM TEASER ─── */}
       <section className="relative overflow-hidden bg-secondary text-secondary-foreground">
         <div className="absolute inset-0 grid-bg opacity-[0.06]" aria-hidden />
         <div className="shell py-12 md:py-16">
@@ -165,28 +150,24 @@ export default function FacultyDevelopment() {
             <div className="flex flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
               <div>
                 <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-secondary-foreground/60">
-                  · Applications open June 12 — close June 19, 2026
+                  · The next cohort is coming in 2027
                 </div>
                 <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-                  Apply to the Fellowship
+                  A new year of educator-led impact
                 </h2>
                 <p className="mt-2 max-w-lg text-secondary-foreground/80">
-                  Join the inaugural cohort of the Enactus Philippines Faculty
-                  Fellows Program.
+                  We&apos;re preparing the next Faculty Fellows Program.
+                  Application dates and program details will be announced once
+                  they are confirmed.
                 </p>
               </div>
-              <div className="flex flex-col items-center gap-4">
-                <CountdownTimer targetDate={deadline} />
-                <a
-                  href="https://tinyurl.com/enactusphfacultyfellowapp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5"
-                >
-                  Apply Now
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </div>
+              <Link
+                href="/contact"
+                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90"
+              >
+                Ask about 2027 updates
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
             </div>
           </AnimatedSection>
         </div>
@@ -209,10 +190,10 @@ export default function FacultyDevelopment() {
                 <p className="mt-8 text-body leading-relaxed text-muted-foreground">
                   ENACTUS is a global social innovation and entrepreneurial
                   education platform that engages university students in developing
-                  impactful solutions through innovation and business. In 2026,
-                  Enactus Philippines is undertaking a full-scale national relaunch
-                  including regional and national events, culminating in the
-                  Enactus World Cup in São Paulo, Brazil.
+                  impactful solutions through innovation and business. Following
+                  its 2026 national relaunch, Enactus Philippines is rebuilding
+                  its community of student teams, faculty advisors, and partners
+                  across the country.
                 </p>
               </div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
@@ -220,7 +201,7 @@ export default function FacultyDevelopment() {
                   src="https://enactus.org/wp-content/uploads/2025/05/54066342782_620bbcac57_c-e1746800647500.jpg"
                   alt="Enactus students collaborating on social innovation projects"
                   fill
-                  className="object-cover"
+                  className={`object-cover ${styles.idleImage}`}
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               </div>
@@ -252,8 +233,8 @@ export default function FacultyDevelopment() {
                   economic impact.
                 </p>
                 <p>
-                  As Enactus Philippines relaunches in 2026, strong student
-                  teams are anchored on strong faculty leadership. Faculty
+                  Building on its 2026 national relaunch, Enactus Philippines
+                  needs strong faculty leadership to anchor student teams. Faculty
                   Advisors play multiple roles including educators, mentors,
                   ecosystem builders, institutional champions, and innovation
                   catalysts. Their role extends beyond supervising competitions
@@ -334,77 +315,71 @@ export default function FacultyDevelopment() {
         </AnimatedSection>
       </section>
 
-      {/* ─── FELLOWSHIP STRUCTURE ─── */}
+      {/* ─── 2027 FELLOWSHIP PREVIEW ─── */}
       <section className="border-b border-border/60">
         <AnimatedSection>
           <div className="shell py-16 md:py-24">
             <div className="mx-auto max-w-3xl">
               <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-                · Fellowship Structure &amp; Schedule
+                · 2027 Fellowship Preview
               </div>
               <h2 className="mt-4 text-section font-semibold leading-tight tracking-tight">
-                Three-day virtual fellowship,
-                <br />
-                <span className="text-foreground/50">
-                  one in-person awarding ceremony.
-                </span>
+                The next cohort is on the horizon.
               </h2>
+              <p className="mt-5 max-w-2xl text-body leading-relaxed text-muted-foreground">
+                The 2027 program is in development. Application dates, learning
+                format, and cohort activities will be shared when confirmed.
+              </p>
             </div>
 
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {sessions.map((s) => (
-                <Card
-                  key={s.day}
-                  className="relative overflow-hidden border-border/60 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-                >
-                  <div className="absolute right-2 top-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">
-                    Session {s.day}
-                  </div>
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <Calendar className="h-3.5 w-3.5" />
-                      {s.date}
-                    </div>
-                    <CardTitle className="mt-2 text-sm leading-snug">
-                      {s.title}
+            <div
+              className="mt-10 grid gap-4 md:grid-cols-3"
+            >
+              <AnimatedSection className={styles.teaserReveal}>
+                <Card className="h-full border-border/60">
+                  <CardHeader>
+                    <CardTitle className="text-subsection">
+                      Applications
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      05:00 PM – 07:00 PM PHT
-                    </div>
-                    <Badge variant="outline" className="mt-2 text-[10px] border-primary/30 text-primary">
-                      Virtual (Zoom)
-                    </Badge>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      The application window and eligibility details will be
+                      announced with the 2027 call for fellows.
+                    </p>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
-
-            <div className="mt-8 rounded-xl border border-border/60 bg-muted/30 p-6 md:p-8">
-              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-                    · Awarding Ceremony
-                  </div>
-                  <h3 className="mt-2 text-subsection font-semibold leading-tight">
-                    Enactus Philippines National Relaunch Ceremony
-                  </h3>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5" />
-                      July 3, 2026
-                    </span>
-                    <span>4:00 PM – 8:00 PM PHT</span>
-                  </div>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Areté, Ateneo de Manila University
-                  </p>
-                </div>
-                <Badge variant="outline" className="w-fit shrink-0 border-primary/40 text-primary">
-                  In-Person
-                </Badge>
-              </div>
+              </AnimatedSection>
+              <AnimatedSection className={styles.teaserReveal}>
+                <Card className="h-full border-border/60">
+                  <CardHeader>
+                    <CardTitle className="text-subsection">
+                      Learning format
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      Session dates and delivery format are still to be
+                      confirmed. Check back for the full program outline.
+                    </p>
+                  </CardContent>
+                </Card>
+              </AnimatedSection>
+              <AnimatedSection className={styles.teaserReveal}>
+                <Card className="h-full border-border/60">
+                  <CardHeader>
+                    <CardTitle className="text-subsection">
+                      Cohort experience
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      The next announcement will share what fellows can expect
+                      from the 2027 learning community.
+                    </p>
+                  </CardContent>
+                </Card>
+              </AnimatedSection>
             </div>
           </div>
         </AnimatedSection>
@@ -426,12 +401,11 @@ export default function FacultyDevelopment() {
                   The first cohort, in action
                 </h2>
                 <p className="mt-6 text-body leading-relaxed text-muted-foreground">
-                  Across three virtual sessions in June, the inaugural fellows
-                  explored sustainability and social impact, design thinking
-                  and social innovation, and mentoring student innovators. The
-                  cohort was formally recognized at the Enactus Philippines
-                  National Relaunch Ceremony on July 3, 2026, at Areté, Ateneo
-                  de Manila University.
+                  Across three virtual sessions, the inaugural fellows explored
+                  sustainability and social impact, design thinking and social
+                  innovation, and mentoring student innovators. The cohort was
+                  formally recognized at the Enactus Philippines National
+                  Relaunch Ceremony.
                 </p>
                 <Link
                   href="/faculty-fellows"
@@ -447,16 +421,13 @@ export default function FacultyDevelopment() {
                   What the cohort explored
                 </h3>
                 <ul className="mt-6 divide-y divide-border/60">
-                  {sessions.map((session) => (
+                  {inauguralSessions.map((session) => (
                     <li
-                      key={session.day}
+                      key={session}
                       className="py-5 first:pt-0 last:pb-0"
                     >
-                      <p className="text-sm font-medium text-muted-foreground">
-                        {session.date}
-                      </p>
-                      <p className="mt-1 text-base font-semibold leading-snug">
-                        {session.title}
+                      <p className="text-base font-semibold leading-snug">
+                        {session}
                       </p>
                     </li>
                   ))}
@@ -486,7 +457,11 @@ export default function FacultyDevelopment() {
             </div>
             <div className="mt-12 flex flex-wrap justify-center gap-3 md:gap-4">
               {frameworkStages.map((stage, i) => (
-                <div key={stage.label} className="flex items-center gap-3 md:gap-4">
+                <div
+                  key={stage.label}
+                  className={`${styles.idleStage} flex items-center gap-3 md:gap-4`}
+                  style={{ animationDelay: `${i * -0.55}s` }}
+                >
                   <div className="flex items-center gap-2 rounded-full bg-secondary-foreground/10 px-4 py-2.5 backdrop-blur-sm">
                     <span
                       className={`inline-block h-2.5 w-2.5 rounded-full ${stage.color}`}
@@ -582,9 +557,7 @@ export default function FacultyDevelopment() {
                   · Recognition
                 </div>
                 <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-tight md:text-3xl">
-                  Become an{" "}
-                  <span className="text-primary">Enactus Philippines</span>{" "}
-                  Faculty Fellow
+                  Fellowship completion and recognition
                 </h2>
                 <div className="mt-6 space-y-4">
                   <div className="flex gap-3">
@@ -604,8 +577,7 @@ export default function FacultyDevelopment() {
                       <strong className="text-foreground">
                         Enactus Philippines Faculty Fellow (EPFF)
                       </strong>{" "}
-                      during the National Relaunch Ceremony at Areté, Ateneo de
-                      Manila University on July 3, 2026
+                      at the Enactus Philippines National Relaunch Ceremony
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -687,30 +659,24 @@ export default function FacultyDevelopment() {
         <AnimatedSection>
           <div className="relative shell flex flex-col items-center py-16 md:py-24 text-center">
             <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-secondary-foreground/60">
-              · Apply Now
+              · Faculty Fellows Program 2027
             </div>
             <h2 className="mt-4 max-w-2xl text-hero font-semibold leading-[1.05] tracking-tight">
-              Shape the next generation
+              Interested in the next cohort?
               <br />
-              <span className="text-primary">of Filipino innovators.</span>
+              <span className="text-primary">Stay connected.</span>
             </h2>
-            <div className="mt-8">
-              <CountdownTimer targetDate={deadline} />
-            </div>
-            <div className="mt-8 space-y-3">
-              <a
-                href="https://tinyurl.com/enactusphfacultyfellowapp"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex h-14 items-center gap-3 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5"
-              >
-                Apply to the Fellowship
-                <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-              <p className="text-sm text-secondary-foreground/60">
-                Applications Open: June 12, 2026 &middot; Deadline: June 19, 2026
-              </p>
-            </div>
+            <p className="mt-5 max-w-xl text-secondary-foreground/75">
+              Follow Enactus Philippines for the official 2027 application
+              announcement and program details.
+            </p>
+            <Link
+              href="/contact"
+              className="group mt-8 inline-flex h-14 items-center gap-3 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90"
+            >
+              Contact Enactus Philippines
+              <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
         </AnimatedSection>
         <div className="absolute bottom-0 left-0 h-12 w-1/3 yellow-slash" aria-hidden />

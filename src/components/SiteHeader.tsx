@@ -617,7 +617,7 @@ export function SiteHeader() {
                     : "text-foreground/80"
                     }`}
                 >
-                  2026 National Competition
+                  National Competition
                   <ChevronDown className="h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
                 </NavigationMenuPrimitive.Trigger>
                 <NavigationMenuContent>

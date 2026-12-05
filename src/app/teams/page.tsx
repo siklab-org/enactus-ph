@@ -7,6 +7,9 @@ import {
   islandGroupLabels,
   islandGroups,
 } from "@/lib/enactus-universities";
+import { TeamsAnimations } from "./TeamsAnimations";
+import { TeamsExplorerProvider } from "./TeamsExplorerContext";
+import { IslandGroupNav } from "./IslandGroupNav";
 import styles from "./teams.module.css";
 
 export const metadata: Metadata = {
@@ -39,109 +42,120 @@ const campusesByIsland = islandGroups.map((islandGroup) => {
 
 export default function TeamsPage() {
   return (
-    <div className={styles.page}>
-      <section className={styles.hero} aria-labelledby="teams-title">
-        <div className={styles.heroCopy}>
-          <p className={styles.heroContext}>Enactus Philippines</p>
-          <h1 id="teams-title">Find your campus team.</h1>
-          <p className={styles.heroDescription}>
-            Student-led ventures are growing across the country. Explore
-            participating campuses by island group and province.
-          </p>
-          <a className={styles.browseLink} href="#campus-directory">
-            Browse campuses <ArrowDown aria-hidden="true" size={18} />
-          </a>
-          <p className={styles.listNote}>
-            This directory reflects campuses represented in the 2026 National
-            Competition Top 30.
-          </p>
-        </div>
-        <div
-          className={styles.mapPanel}
-          role="region"
-          aria-label="Interactive map of Enactus campuses"
-        >
-          <PhilippinesMap />
-        </div>
-      </section>
-
-      <section
-        className={styles.directory}
-        id="campus-directory"
-        aria-labelledby="directory-title"
-      >
-        <div className={styles.directoryHeader}>
-          <div>
-            <p className={styles.directoryContext}>Across the Philippines</p>
-            <h2 id="directory-title">Campus teams by island group.</h2>
-          </div>
-          <p>
-            Browse each region, then find campuses grouped by the province or
-            city where their team is based.
-          </p>
-        </div>
-
-        <nav className={styles.islandNav} aria-label="Jump to an island group">
-          {campusesByIsland.map(({ islandGroup, campuses }) => (
-            <a href={`#${islandGroup}`} key={islandGroup}>
-              <span>{islandGroupLabels[islandGroup]}</span>
-              <span>{campuses.length} campuses</span>
+    <TeamsExplorerProvider>
+      <div className={styles.page} data-teams-page>
+        <TeamsAnimations />
+        <section className={styles.hero} aria-labelledby="teams-title">
+          <div className={styles.heroCopy}>
+            <p className={styles.heroContext} data-teams-reveal>
+              Enactus Philippines
+            </p>
+            <h1 id="teams-title" data-teams-reveal>
+              Find your campus team.
+            </h1>
+            <p className={styles.heroDescription} data-teams-reveal>
+              Student-led ventures are growing across the country. Explore
+              participating campuses by island group and province.
+            </p>
+            <a
+              className={styles.browseLink}
+              href="#campus-directory"
+              data-teams-reveal
+            >
+              Browse campuses <ArrowDown aria-hidden="true" size={18} />
             </a>
-          ))}
-        </nav>
-
-        {campusesByIsland.map(({ islandGroup, campuses, provinces }) => (
-          <section
-            className={styles.islandSection}
-            id={islandGroup}
-            key={islandGroup}
-            aria-labelledby={`${islandGroup}-title`}
+            <p className={styles.listNote} data-teams-reveal>
+              This directory reflects campuses represented in the 2026 National
+              Competition Top 30.
+            </p>
+          </div>
+          <div
+            className={styles.mapPanel}
+            id="campus-map"
+            role="region"
+            aria-label="Interactive map of Enactus campuses"
+            data-teams-reveal="map"
           >
-            <div className={styles.islandHeading}>
-              <div>
-                <h3 id={`${islandGroup}-title`}>
-                  {islandGroupLabels[islandGroup]}
-                </h3>
-                <p>
-                  {provinces.length} {provinces.length === 1 ? "province" : "provinces"}
-                </p>
-              </div>
-              <strong>{campuses.length}</strong>
-            </div>
-            <div className={styles.provinceGrid}>
-              {provinces.map(([province, provinceCampuses]) => (
-                <section className={styles.province} key={province}>
-                  <h4>{province}</h4>
-                  <ul>
-                    {provinceCampuses.map((campus) => (
-                      <li key={campus.id}>
-                        <MapPin aria-hidden="true" size={17} />
-                        <div>
-                          <span>{campus.name}</span>
-                          <small>{campus.cityProvince}</small>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          </section>
-        ))}
-      </section>
+            <PhilippinesMap />
+          </div>
+        </section>
 
-      <section className={styles.contact}>
-        <div>
-          <h2>Is your campus missing?</h2>
-          <p>
-            Get in touch to learn more about Enactus and how to connect with a
-            team in your community.
-          </p>
-        </div>
-        <Link href="/contact">
-          Contact our team <ArrowRight aria-hidden="true" size={18} />
-        </Link>
-      </section>
-    </div>
+        <section
+          className={styles.directory}
+          id="campus-directory"
+          aria-labelledby="directory-title"
+        >
+          <div className={styles.directoryHeader}>
+            <div data-teams-reveal>
+              <p className={styles.directoryContext}>Across the Philippines</p>
+              <h2 id="directory-title">Campus teams by island group.</h2>
+            </div>
+            <p data-teams-reveal>
+              Browse each region, then find campuses grouped by the province or
+              city where their team is based.
+            </p>
+          </div>
+
+          <IslandGroupNav />
+
+          {campusesByIsland.map(({ islandGroup, campuses, provinces }) => (
+            <section
+              className={styles.islandSection}
+              id={islandGroup}
+              key={islandGroup}
+              aria-labelledby={`${islandGroup}-title`}
+            >
+              <div className={styles.islandHeading} data-teams-reveal>
+                <div>
+                  <h3 id={`${islandGroup}-title`}>
+                    {islandGroupLabels[islandGroup]}
+                  </h3>
+                  <p>
+                    {provinces.length}{" "}
+                    {provinces.length === 1 ? "province" : "provinces"}
+                  </p>
+                </div>
+                <strong>{campuses.length}</strong>
+              </div>
+              <div className={styles.provinceGrid}>
+                {provinces.map(([province, provinceCampuses]) => (
+                  <section
+                    className={styles.province}
+                    key={province}
+                    data-teams-reveal
+                  >
+                    <h4>{province}</h4>
+                    <ul>
+                      {provinceCampuses.map((campus) => (
+                        <li key={campus.id} data-teams-reveal>
+                          <MapPin aria-hidden="true" size={17} />
+                          <div>
+                            <span>{campus.name}</span>
+                            <small>{campus.cityProvince}</small>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </section>
+          ))}
+        </section>
+
+        <section className={styles.contact}>
+          <div data-teams-reveal>
+            <h2>Is your campus missing?</h2>
+            <p>
+              Get in touch to learn more about Enactus and how to connect with a
+              team in your community.
+            </p>
+          </div>
+          <Link href="/contact" data-teams-reveal>
+            Contact our team <ArrowRight aria-hidden="true" size={18} />
+          </Link>
+        </section>
+      </div>
+    </TeamsExplorerProvider>
   );
 }
