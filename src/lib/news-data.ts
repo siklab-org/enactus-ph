@@ -12,6 +12,12 @@ export interface NewsImage {
   caption?: string;
 }
 
+export interface NewsVideo {
+  title: string;
+  url: string;
+  embed?: boolean;
+}
+
 export interface NewsPost {
   slug: string;
   title: string;
@@ -21,6 +27,7 @@ export interface NewsPost {
   imageUrl?: string;
   imageAlt?: string;
   images?: NewsImage[];
+  videos?: NewsVideo[];
   publishedAt: string; // ISO 8601
 }
 
@@ -52,6 +59,37 @@ const posts: NewsPost[] = [
     imageUrl: "/SaoPaolo.png",
     imageAlt:
       "The Philippine delegation at the Enactus World Cup 2026 in São Paulo",
+    images: [
+      {
+        url: "/SaoPaolo.png",
+        alt: "The Philippine delegation at the Enactus World Cup 2026 in São Paulo",
+      },
+      {
+        url: "/Consul%20Visit.jpeg",
+        alt: "Enactus World Cup winning team representatives with Honorary Consul Masato Ninomiya",
+        caption:
+          "The Enactus World Cup winning team visited the Philippine Honorary Consulate in São Paulo and met Honorary Consul Masato Ninomiya.",
+      },
+    ],
+    videos: [
+      {
+        title: "Award announcement video",
+        url: "https://www.facebook.com/share/v/1ALWnLkBrK/",
+        embed: true,
+      },
+      {
+        title: "Enactus World Cup 2026, Day 1 recap",
+        url: "https://www.facebook.com/share/v/1CMnv1Ea4T/",
+      },
+      {
+        title: "Enactus World Cup 2026, Day 2 recap",
+        url: "https://www.facebook.com/share/v/19otQN5piU/",
+      },
+      {
+        title: "Enactus World Cup 2026, Day 3 recap",
+        url: "https://www.facebook.com/share/v/1GdwB8sBLD/",
+      },
+    ],
     publishedAt: "2026-11-20T08:00:00Z",
   },
   {
