@@ -1,11 +1,18 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import type { IslandGroup } from "@/lib/enactus-universities";
 
 type TeamsExplorerContextValue = {
   selectedIsland: IslandGroup | null;
-  setSelectedIsland: (island: IslandGroup | null) => void;
+  setSelectedIsland: Dispatch<SetStateAction<IslandGroup | null>>;
 };
 
 const TeamsExplorerContext = createContext<TeamsExplorerContextValue | null>(null);

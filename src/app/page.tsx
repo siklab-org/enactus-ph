@@ -15,6 +15,7 @@ import {
 import { getNewsPosts } from "@/lib/news-data";
 import { sdgGoals } from "@/lib/sdg";
 import { PhilippinesMap } from "@/components/PhilippinesMap";
+import { TeamsExplorerProvider } from "./teams/TeamsExplorerContext";
 import { HomeAnimations } from "./HomeAnimations";
 import { HomeNews } from "./HomeNews";
 
@@ -131,7 +132,9 @@ export default function Home() {
       <HomeAnimations />
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-photo home-hero-map">
-          <PhilippinesMap />
+          <TeamsExplorerProvider>
+            <PhilippinesMap />
+          </TeamsExplorerProvider>
         </div>
         <div className="home-hero-copy">
           <div className="home-hero-copy-inner">
