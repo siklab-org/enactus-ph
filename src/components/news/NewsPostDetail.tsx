@@ -179,27 +179,50 @@ export function NewsPostDetail({ post }: { post: NewsPost }) {
             ) : null}
             {featuredVideo ? (
               <div className="max-w-4xl">
-                <a
-                  href={featuredVideo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex aspect-video flex-col items-center justify-center gap-4 rounded-xl bg-muted px-6 text-center transition-colors hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                >
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-105">
-                    <Play
-                      className="ml-1 h-7 w-7 fill-current"
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <span>
-                    <span className="block font-display text-lg font-semibold text-foreground sm:text-xl">
-                      {featuredVideo.title}
-                    </span>
-                    <span className="mt-1 block text-sm text-muted-foreground">
+                {featuredVideo.embedUrl ? (
+                  <>
+                    <div className="relative aspect-video overflow-hidden rounded-xl bg-muted">
+                      <iframe
+                        src={featuredVideo.embedUrl}
+                        title={featuredVideo.title}
+                        className="absolute inset-0 h-full w-full"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+                        allowFullScreen
+                        loading="lazy"
+                      />
+                    </div>
+                    <a
+                      href={featuredVideo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline decoration-primary underline-offset-4 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    >
                       Watch on Facebook
+                    </a>
+                  </>
+                ) : (
+                  <a
+                    href={featuredVideo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex aspect-video flex-col items-center justify-center gap-4 rounded-xl bg-muted px-6 text-center transition-colors hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-105">
+                      <Play
+                        className="ml-1 h-7 w-7 fill-current"
+                        aria-hidden="true"
+                      />
                     </span>
-                  </span>
-                </a>
+                    <span>
+                      <span className="block font-display text-lg font-semibold text-foreground sm:text-xl">
+                        {featuredVideo.title}
+                      </span>
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        Watch on Facebook
+                      </span>
+                    </span>
+                  </a>
+                )}
               </div>
             ) : null}
           </section>
