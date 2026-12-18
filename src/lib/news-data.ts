@@ -74,8 +74,7 @@ const posts: NewsPost[] = [
     videos: [
       {
         title: "Award announcement video",
-        url: "https://www.facebook.com/share/v/1ALWnLkBrK/",
-        embed: true,
+        url: "https://www.facebook.com/reel/2356443751808385/",
       },
       {
         title: "Enactus World Cup 2026, Day 1 recap",

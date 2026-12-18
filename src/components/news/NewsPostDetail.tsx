@@ -99,7 +99,6 @@ export function NewsPostDetail({ post }: { post: NewsPost }) {
       : [];
   const featuredVideo = post.videos?.find((video) => video.embed);
   const recapVideos = post.videos?.filter((video) => !video.embed) ?? [];
-  const hasMedia = images.length > 0 || featuredVideo !== undefined;
   const moreNews = getNewsPosts()
     .filter((item) => item.slug !== post.slug)
     .slice(0, 3);
@@ -119,86 +118,114 @@ export function NewsPostDetail({ post }: { post: NewsPost }) {
 
       {/* Post content */}
       <article className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-12">
-        <header
-          className={`grid grid-cols-1 items-center gap-7 sm:gap-10 ${
-            hasMedia ? "lg:grid-cols-2 lg:gap-14" : ""
-          }`}
-        >
-          <div>
-            {/* Author row */}
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-muted sm:h-12 sm:w-12">
-                <img
-                  src={AUTHOR.avatar}
-                  alt={AUTHOR.name}
-                  className="h-full w-full object-cover"
-                />
+        <header className="max-w-5xl">
+          {/* Author row */}
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-muted sm:h-12 sm:w-12">
+              <img
+                src={AUTHOR.avatar}
+                alt={AUTHOR.name}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div>
+              <div className="font-display text-base font-semibold text-foreground">
+                {AUTHOR.name}
               </div>
-              <div>
-                <div className="font-display text-base font-semibold text-foreground">
-                  {AUTHOR.name}
-                </div>
-                <div className="text-sm text-muted-foreground">
-                  {formatDate(post.publishedAt)}
-                </div>
+              <div className="text-sm text-muted-foreground">
+                {formatDate(post.publishedAt)}
               </div>
             </div>
-
-            {/* Title */}
-            <h1 className="mt-6 max-w-3xl text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:mt-8 sm:text-4xl lg:text-5xl">
-              {post.title}
-            </h1>
           </div>
 
-          {/* Post media */}
-          {hasMedia ? (
-            <div className="space-y-4">
-              {images.map((image, index) => (
-                <figure
-                  key={`${image.url}-${index}`}
-                  className="mx-auto w-full overflow-hidden rounded-xl bg-muted/20"
+          {/* Title */}
+          <h1 className="mt-6 max-w-5xl text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:mt-8 sm:text-4xl lg:text-5xl">
+            {post.title}
+          </h1>
+        </header>
+
+        {images.length > 0 || featuredVideo ? (
+          <section className="mt-10 space-y-8 sm:mt-12" aria-label="Post media">
+            {images.length > 0 ? (
+              <div
+                className={`grid gap-5 sm:gap-6 ${
+                  images.length > 1
+                    ? "md:grid-cols-2 md:items-end"
+                    : "max-w-4xl"
+                }`}
+              >
+                {images.map((image, index) => (
+                  <figure
+                    key={`${image.url}-${index}`}
+                    className="w-full overflow-hidden rounded-xl bg-muted/20"
+                  >
+                    {image.url === PLACEHOLDER ? (
+                      <ImagePlaceholder />
+                    ) : (
+                      <img
+                        src={image.url}
+                        alt={image.alt ?? ""}
+                        className="mx-auto block h-auto max-h-[75vh] w-full object-contain"
+                      />
+                    )}
+                    {image.caption ? (
+                      <figcaption className="px-4 py-3 text-sm text-muted-foreground sm:px-5">
+                        {image.caption}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                ))}
+              </div>
+            ) : null}
+            {featuredVideo ? (
+              <div className="max-w-4xl">
+                <div className="relative aspect-video overflow-hidden rounded-xl bg-muted">
+                  <iframe
+                    src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(featuredVideo.url)}&show_text=false&width=1280`}
+                    title={featuredVideo.title}
+                    className="absolute inset-0 h-full w-full"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+                <a
+                  href={featuredVideo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline decoration-primary underline-offset-4 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
-                  {image.url === PLACEHOLDER ? (
-                    <ImagePlaceholder />
-                  ) : (
-                    <img
-                      src={image.url}
-                      alt={image.alt ?? ""}
-                      className="mx-auto block h-auto max-h-[75vh] w-full object-contain"
-                    />
-                  )}
-                  {image.caption ? (
-                    <figcaption className="px-4 py-3 text-sm text-muted-foreground sm:px-5">
-                      {image.caption}
-                    </figcaption>
-                  ) : null}
-                </figure>
-              ))}
-              {featuredVideo ? (
-                <div>
-                  <div className="relative aspect-video overflow-hidden rounded-xl bg-muted">
-                    <iframe
-                      src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(featuredVideo.url)}&show_text=false&width=1280`}
-                      title={featuredVideo.title}
-                      className="absolute inset-0 h-full w-full"
-                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                      allowFullScreen
-                      loading="lazy"
-                    />
-                  </div>
+                  Watch {featuredVideo.title} on Facebook
+                </a>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+
+        {recapVideos.length > 0 ? (
+          <section className="mt-8" aria-labelledby="recap-videos">
+            <h2
+              id="recap-videos"
+              className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+            >
+              Enactus World Cup 2026 recaps
+            </h2>
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-base text-foreground sm:text-lg">
+              {recapVideos.map((video) => (
+                <li key={video.url}>
                   <a
-                    href={featuredVideo.url}
+                    href={video.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline decoration-primary underline-offset-4 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 hover:opacity-80"
                   >
-                    Watch {featuredVideo.title} on Facebook
+                    {video.title}
                   </a>
-                </div>
-              ) : null}
-            </div>
-          ) : null}
-        </header>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <div className="mt-10 sm:mt-14 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(17rem,1fr)] lg:gap-14">
           {/* Body */}
@@ -206,31 +233,6 @@ export function NewsPostDetail({ post }: { post: NewsPost }) {
             className="space-y-5 text-base sm:text-lg [&_h2:first-child]:mt-0 [&_li]:leading-7 [&_ul]:ml-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:text-foreground"
             dangerouslySetInnerHTML={{ __html: renderBody(post.body) }}
           />
-
-          {recapVideos.length > 0 ? (
-            <section className="mt-10 lg:col-start-1" aria-labelledby="recap-videos">
-              <h2
-                id="recap-videos"
-                className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-              >
-                Enactus World Cup 2026 recaps
-              </h2>
-              <ul className="mt-4 ml-5 list-disc space-y-2 text-base text-foreground sm:text-lg">
-                {recapVideos.map((video) => (
-                  <li key={video.url}>
-                    <a
-                      href={video.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary underline underline-offset-4 hover:opacity-80"
-                    >
-                      {video.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
 
           <aside className="mt-12 bg-muted/40 p-5 sm:p-7 lg:sticky lg:top-10 lg:mt-0 lg:self-start">
             <h2 className="font-display text-xl font-semibold text-foreground sm:text-2xl">
