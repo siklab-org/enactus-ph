@@ -77,7 +77,7 @@ const posts: NewsPost[] = [
         title: "Award announcement video",
         url: "https://www.facebook.com/reel/2356443751808385/",
         embedUrl:
-          "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2356443751808385%2F&show_text=false&width=1280",
+          "https://www.facebook.com/plugins/video.php?height=323&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2356443751808385%2F&show_text=false&width=560&t=0",
         featured: true,
       },
       {
