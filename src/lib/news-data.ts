@@ -15,7 +15,7 @@ export interface NewsImage {
 export interface NewsVideo {
   title: string;
   url: string;
-  embed?: boolean;
+  featured?: boolean;
 }
 
 export interface NewsPost {
@@ -75,6 +75,7 @@ const posts: NewsPost[] = [
       {
         title: "Award announcement video",
         url: "https://www.facebook.com/reel/2356443751808385/",
+        featured: true,
       },
       {
         title: "Enactus World Cup 2026, Day 1 recap",
@@ -156,8 +157,8 @@ const posts: NewsPost[] = [
     excerpt:
       "Enactus Philippines is set to officially relaunch in 2026 at Ateneo de Manila University’s Areté, signaling the return of one of the country’s most prominent platforms for student entrepreneurship and social impact.",
     category: "announcements",
-    imageUrl: undefined,
-    imageAlt: undefined,
+    imageUrl: "/relaunch.jpg",
+    imageAlt: "Enactus Philippines 2026 relaunch announcement graphic",
     publishedAt: "2026-06-01T08:00:00Z",
   },
   {
@@ -192,8 +193,9 @@ const posts: NewsPost[] = [
     excerpt:
       "Enactus Philippines recognized 30 early-stage teams across the country, showing the diversity and promise of student entrepreneurship in solving urgent community challenges.",
     category: "announcements",
-    imageUrl: undefined,
-    imageAlt: undefined,
+    imageUrl: "/TOP30EARLYSTAGE.jpg",
+    imageAlt:
+      "Announcement graphic for the Top 30 Early-Stage Track qualifiers at the National Competition 2026",
     publishedAt: "2026-10-11T08:00:00Z",
   },
   {
@@ -205,8 +207,8 @@ const posts: NewsPost[] = [
     excerpt:
       "Enactus Philippines launched a nationwide capacity-building program with Khan Academy Philippines to prepare student teams for the 2026 National Competition and Innovation Summit.",
     category: "announcements",
-    imageUrl: undefined,
-    imageAlt: undefined,
+    imageUrl: "/summit-photos/14.jpg",
+    imageAlt: "Student teams and delegates gathered at an Enactus Philippines event",
     publishedAt: "2026-09-25T17:00:00Z",
   },
   {
@@ -270,8 +272,8 @@ const posts: NewsPost[] = [
     excerpt:
       "Siklab Pilipinas and Enactus Philippines announce that PYIS 2026 and the Enactus Philippines National Competition will be held together on October 9–10, 2026 at De La Salle University, Manila.",
     category: "events",
-    imageUrl: undefined,
-    imageAlt: undefined,
+    imageUrl: "/pyis%20pubmat.jpg",
+    imageAlt: "Philippine Youth Innovation Summit 2026 event poster",
     publishedAt: "2026-09-25T08:00:00Z",
   },
 ];
