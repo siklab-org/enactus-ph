@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
 import { NewsFeed } from "@/components/news/NewsFeed";
 import { NewsSidebar } from "@/components/news/NewsSidebar";
 import type { NewsCategory } from "@/lib/news-data";
@@ -18,19 +17,18 @@ export default async function NewsPage(props: {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageHero
-        eyebrow="Media"
-        title={<>News <span className="bg-primary px-2 italic">&amp;</span> Updates.</>}
-        subtitle="Partnerships, events, and stories from across the Enactus Philippines community."
-      />
-      <section className="border-b border-border/60">
-        <div className="shell py-12 md:py-24">
-          <div className="lg:grid lg:grid-cols-[14rem_1fr] lg:gap-12">
-            <NewsSidebar active={activeCategory} />
-            <div className="mt-10 lg:mt-0">
-              <NewsFeed category={activeCategory} />
-            </div>
-          </div>
+      <header className="shell pb-8 pt-12 sm:pt-16 md:pb-10">
+        <h1 className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+          News &amp; Updates
+        </h1>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Stories, announcements, and ideas from the Enactus Philippines community.
+        </p>
+      </header>
+      <section className="shell pb-20 md:pb-28">
+        <NewsSidebar active={activeCategory} />
+        <div className="mt-8 sm:mt-12">
+          <NewsFeed category={activeCategory} />
         </div>
       </section>
     </div>

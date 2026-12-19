@@ -72,27 +72,6 @@ const posts: NewsPost[] = [
           "The Enactus World Cup winning team visited the Philippine Honorary Consulate in São Paulo and met Honorary Consul Masato Ninomiya.",
       },
     ],
-    videos: [
-      {
-        title: "Award announcement video",
-        url: "https://www.facebook.com/reel/2356443751808385/",
-        embedUrl:
-          "https://www.facebook.com/plugins/video.php?height=323&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2356443751808385%2F&show_text=false&width=560&t=0",
-        featured: true,
-      },
-      {
-        title: "Enactus World Cup 2026, Day 1 recap",
-        url: "https://www.facebook.com/share/v/1CMnv1Ea4T/",
-      },
-      {
-        title: "Enactus World Cup 2026, Day 2 recap",
-        url: "https://www.facebook.com/share/v/19otQN5piU/",
-      },
-      {
-        title: "Enactus World Cup 2026, Day 3 recap",
-        url: "https://www.facebook.com/share/v/1GdwB8sBLD/",
-      },
-    ],
     publishedAt: "2026-11-20T08:00:00Z",
   },
   {
